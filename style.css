@@ -262,3 +262,180 @@
   .menu-bottom{grid-template-columns:36px 1fr;gap:10px;padding:16px}
   .menu-bottom>a{grid-column:2}
 }
+
+/* ============================================================
+   Thursday Pizza Night · Pizza Menu · Buffet Menu
+   ============================================================ */
+.pizza-night,.pizza-menu,.buffet-section{scroll-margin-top:96px}
+
+@media(max-width:1180px){
+  .desktop-nav{gap:16px;margin-right:18px}
+  .desktop-nav a{font-size:10px}
+  .nav-book{padding:10px 13px;font-size:10px}
+}
+
+/* Quick jump links */
+.menu-jump{max-width:1400px;margin:0 auto 30px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;position:relative;z-index:2}
+.menu-jump>span{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#8a7e71;margin-right:4px}
+.menu-jump a{border:1px solid rgba(240,207,138,.28);color:#e7d6bb;text-decoration:none;font:600 9px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.025);transition:.25s ease}
+.menu-jump a:hover{background:rgba(216,169,79,.16);border-color:rgba(240,207,138,.55);color:#fff;transform:translateY(-2px)}
+
+/* Thursday Pizza Night */
+.pizza-night{position:relative;overflow:hidden;padding:118px 6vw 14px;background:
+  radial-gradient(circle at 12% 6%,rgba(217,173,91,.15),transparent 30%),
+  radial-gradient(circle at 88% 88%,rgba(199,61,45,.14),transparent 34%),
+  linear-gradient(180deg,#100a08,#170d0a 55%,#0e0907)}
+.pizza-night:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-12%;top:-18%;background:rgba(217,173,91,.06);filter:blur(90px);pointer-events:none}
+.pn-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1.06fr;border:1px solid rgba(217,173,91,.3);border-radius:22px;overflow:hidden;background:#150c08;box-shadow:0 40px 110px rgba(0,0,0,.45);position:relative;z-index:1}
+.pn-media{position:relative;min-height:560px;overflow:hidden}
+.pn-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.06) contrast(1.04);transition:transform 1.2s var(--ease)}
+.pn-inner:hover .pn-media img{transform:scale(1.04)}
+.pn-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,5,4,.05),rgba(9,5,4,.35) 70%,rgba(21,12,8,.92))}
+.pn-badge{position:absolute;top:22px;left:22px;z-index:2;font:700 8px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#251506;background:linear-gradient(120deg,#d8a94f,#f0cf8a);padding:9px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.pn-free-seal{position:absolute;left:26px;bottom:26px;z-index:2;width:152px;height:152px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#241505;background:radial-gradient(circle at 32% 28%,#f6e1ad,#e2b45f 62%,#c79338);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(-6deg)}
+.pn-free-seal span{font-size:9px;letter-spacing:.24em;font-weight:700}
+.pn-free-seal strong{font:600 22px 'Playfair Display',serif;line-height:.95;margin:3px 0 4px;letter-spacing:-.01em}
+.pn-free-seal small{font-size:7px;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.pn-copy{position:relative;padding:clamp(30px,4vw,58px);display:flex;flex-direction:column;justify-content:center;gap:6px;background:
+  radial-gradient(circle at 100% 0,rgba(217,173,91,.08),transparent 40%),
+  linear-gradient(150deg,#25110a,#190d09 58%,#120b08)}
+.pn-copy h2{font-family:'Playfair Display',serif;font-size:clamp(40px,4.2vw,60px);line-height:.92;font-weight:500;letter-spacing:-.04em;margin:10px 0 0;color:#f5ead8}
+.pn-copy h2 em{color:#f0c76e}
+.pn-headline{margin:18px 0 0;font:700 clamp(19px,2.2vw,28px) 'DM Sans',sans-serif;line-height:1.2;letter-spacing:.005em;text-transform:uppercase;color:#fff}
+.pn-headline span{display:block;margin-top:4px;font:italic 600 1.28em 'Playfair Display',serif;text-transform:none;letter-spacing:-.01em;color:#f0c76e}
+.pn-sub{margin:14px 0 0;color:#c1b3a2;font-size:13px;line-height:1.7}
+.pn-delivery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}
+.pn-delivery-card{display:flex;gap:10px;align-items:flex-start;padding:13px 13px;border:1px solid rgba(245,234,216,.12);border-radius:12px;background:rgba(255,255,255,.035)}
+.pn-delivery-card:first-child{border-color:rgba(32,199,103,.32);background:rgba(32,199,103,.08)}
+.pn-delivery-icon{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#f0c76e;border:1px solid rgba(240,207,138,.45);background:rgba(0,0,0,.25)}
+.pn-delivery-card:first-child .pn-delivery-icon{color:#8ff0b5;border-color:rgba(32,199,103,.5)}
+.pn-delivery-card strong{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#f0e4d2;margin-bottom:3px}
+.pn-delivery-card p{margin:0;font-size:10px;line-height:1.5;color:#a99c8c}
+.btn-gold{background:linear-gradient(120deg,#d8a94f,#f2d493);color:#221305;border:1px solid rgba(242,212,147,.65);font-weight:700;box-shadow:0 16px 36px rgba(216,169,79,.22)}
+.btn-gold:hover{filter:brightness(1.06);box-shadow:0 20px 42px rgba(216,169,79,.32)}
+.pn-cta{margin-top:22px;align-self:flex-start}
+.pn-fineprint{margin:12px 0 0;font-size:9px;line-height:1.6;color:#847a6f;max-width:440px}
+
+/* Pizza Menu section */
+.pizza-menu{position:relative;overflow:hidden}
+.pizza-menu:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(217,173,91,.08),transparent 42%);pointer-events:none;z-index:0}
+.pizza-menu>*{position:relative;z-index:1}
+.pizza-menu-head{max-width:760px;margin:0 auto;text-align:center}
+.pizza-menu-head .section-kicker{justify-content:center}
+.pizza-menu-head h2,.buffet-copy h2{font-family:'Playfair Display',serif;font-size:clamp(46px,5vw,74px);line-height:.95;font-weight:500;letter-spacing:-.04em;margin:20px 0 0;color:#f5ead8}
+.pizza-menu-head h2 em,.buffet-copy h2 em{color:#f0c76e}
+.pizza-menu-sub{margin:18px 0 0;color:#bcae9d;font-size:14px;line-height:1.7}
+.pizza-menu-photo{position:relative;max-width:1000px;height:clamp(230px,32vw,360px);margin:44px auto 0;border-radius:20px;overflow:hidden;border:1px solid rgba(217,173,91,.22);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.pizza-menu-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05);transition:transform 1.1s var(--ease)}
+.pizza-menu-photo:hover img{transform:scale(1.03)}
+.pizza-menu-photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,4,.82),rgba(10,6,4,.18) 55%,rgba(10,6,4,.05))}
+.pizza-menu-photo-caption{position:absolute;left:clamp(20px,4vw,44px);bottom:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:6px}
+.pizza-menu-photo-caption small{font-size:8px;letter-spacing:.24em;color:#e5c18c}
+.pizza-menu-photo-caption strong{font:500 clamp(22px,2.6vw,32px) 'Playfair Display',serif;color:#fff}
+.pizza-menu-photo-caption span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#c8bdae}
+.pizza-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.pizza-card{display:flex;flex-direction:column;border:1px solid rgba(245,234,216,.11);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));transition:transform .4s var(--ease),border-color .4s ease,box-shadow .4s ease}
+.pizza-card:hover{transform:translateY(-6px);border-color:rgba(217,173,91,.4);box-shadow:0 26px 60px rgba(0,0,0,.38)}
+.pizza-card-media{position:relative;height:205px;overflow:hidden;background:#1a0f0a}
+.pizza-card-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.04) contrast(1.02);transition:transform .9s var(--ease)}
+.pizza-card:hover .pizza-card-media img{transform:scale(1.07)}
+.pizza-card-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.15),transparent 35%,rgba(12,7,5,.72))}
+.pizza-card-no{position:absolute;top:14px;left:16px;z-index:1;font:600 13px 'Playfair Display',serif;color:#f2d69f;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.pizza-card-tag{position:absolute;left:14px;bottom:13px;z-index:1;font:700 7px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#241505;background:linear-gradient(120deg,#d8a94f,#f0cf8a);padding:6px 10px;border-radius:999px}
+.pizza-card-body{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px;gap:9px}
+.pizza-card-body h3{font:500 23px 'Playfair Display',serif;line-height:1.05;margin:0;color:#f5ead8}
+.pizza-card-body h3 span{display:block;margin-top:4px;font:600 8px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c79a52}
+.pizza-card-body>p{margin:0;color:#a99c8c;font-size:11px;line-height:1.65}
+.pizza-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-top:8px}
+.pizza-size{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:1px solid rgba(245,234,216,.16);border-radius:10px;background:rgba(8,5,4,.4);color:#b9ac9d;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.25s ease}
+.pizza-size span{font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.pizza-size b{font-size:9px;letter-spacing:.02em;color:#e5b54e;font-weight:700;white-space:nowrap}
+.pizza-size:hover{border-color:rgba(240,207,138,.5);color:#f0d7a3}
+.pizza-size.is-selected{background:linear-gradient(135deg,#d8a94f,#f0cf8a);border-color:transparent;color:#241505;box-shadow:0 10px 22px rgba(216,169,79,.24);transform:translateY(-1px)}
+.pizza-size.is-selected b{color:#3a2408}
+.pizza-order{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border-radius:11px;border:1px solid rgba(32,199,103,.32);background:rgba(32,199,103,.11);color:#e9f8ef;text-decoration:none;font:700 9px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .3s ease,color .3s ease,transform .3s ease}
+.pizza-order:hover{background:#20c767;color:#082014;transform:translateY(-2px)}
+.pizza-order b{font-size:16px;font-weight:400}
+@media(min-width:1025px){.pizza-card:last-child{grid-column:2}}
+
+/* Buffet Menu section */
+.buffet-section{position:relative;overflow:hidden}
+.buffet-section:before{content:"";position:absolute;inset:auto -15% -25% auto;width:520px;height:520px;border-radius:50%;background:rgba(217,173,91,.06);filter:blur(90px);pointer-events:none}
+.buffet-inner{display:grid;grid-template-columns:1.02fr .98fr;border:1px solid rgba(217,173,91,.28);border-radius:22px;overflow:hidden;background:
+  radial-gradient(circle at 100% 0,rgba(217,173,91,.08),transparent 42%),
+  linear-gradient(150deg,#1d100b,#150c08 60%,#1e120c);box-shadow:0 36px 100px rgba(0,0,0,.4);position:relative;z-index:1}
+.buffet-copy{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column}
+.buffet-copy h2{font-size:clamp(40px,4.4vw,60px);margin-top:18px}
+.buffet-sub{margin:14px 0 0;color:#bcae9d;font-size:13px;line-height:1.7}
+.buffet-price{display:flex;align-items:baseline;gap:10px;margin:22px 0 0;padding:16px 0;border-top:1px solid rgba(217,173,91,.3);border-bottom:1px solid rgba(217,173,91,.3)}
+.buffet-price strong{font:600 clamp(32px,3.4vw,44px) 'Playfair Display',serif;letter-spacing:-.02em;color:#f0c76e}
+.buffet-price span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a99c8c}
+.buffet-items{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:16px 0 0}
+.buffet-items span{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dotted rgba(245,234,216,.18);font-size:11px;color:#ddd0c0}
+.buffet-items b{font:600 10px 'Playfair Display',serif;color:#d8a94f;min-width:16px}
+.buffet-items span:nth-last-child(-n+2){border-bottom:0}
+.buffet-cta{margin-top:22px;align-self:flex-start}
+.buffet-media{position:relative;min-height:500px;overflow:hidden;background:#1a0f0a}
+.buffet-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.04) contrast(1.02);transition:transform 1.1s var(--ease)}
+.buffet-inner:hover .buffet-media img{transform:scale(1.03)}
+.buffet-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,12,8,.9),rgba(21,12,8,.1) 65%,rgba(21,12,8,.05))}
+.buffet-media-badge{position:absolute;left:24px;bottom:24px;z-index:1;padding:14px 20px;border-radius:14px;background:linear-gradient(120deg,#d8a94f,#f0cf8a);color:#241505;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.buffet-media-badge small{font-size:7px;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+.buffet-media-badge strong{font:600 28px 'Playfair Display',serif;line-height:1;margin:2px 0}
+.buffet-media-badge span{font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:22px;bottom:26px;z-index:60;display:flex;align-items:center;background:#20c767;color:#062012;border-radius:999px;padding:13px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.38);transition:transform .3s ease,box-shadow .3s ease}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.wa-float svg{width:26px;height:26px;display:block}
+.wa-float span{max-width:0;overflow:hidden;white-space:nowrap;font:700 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:max-width .35s ease,padding .35s ease}
+.wa-float:hover span{max-width:140px;padding-left:10px}
+
+/* Responsive */
+@media(max-width:1024px){
+  .pizza-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pn-media{min-height:500px}
+}
+@media(max-width:900px){
+  .pizza-night{padding:92px 22px 8px}
+  .menu-jump{margin-bottom:24px}
+  .pn-inner{grid-template-columns:1fr;border-radius:18px}
+  .pn-media{min-height:330px}
+  .pn-media:after{background:linear-gradient(0deg,rgba(21,12,8,.9),rgba(9,5,4,.1) 60%)}
+  .pn-copy{padding:32px 24px}
+  .pn-free-seal{width:126px;height:126px;left:18px;bottom:18px}
+  .pizza-menu-photo{margin-top:32px;border-radius:16px}
+  .pizza-grid{gap:14px;margin-top:32px}
+  .buffet-inner{grid-template-columns:1fr;border-radius:18px}
+  .buffet-media{order:-1;min-height:320px}
+  .buffet-media:after{background:linear-gradient(0deg,rgba(21,12,8,.85),rgba(21,12,8,.05) 65%)}
+  .buffet-copy{padding:30px 24px}
+  .wa-float{bottom:84px;right:14px;padding:12px}
+  .wa-float span{display:none}
+}
+@media(max-width:520px){
+  .pizza-night{padding:76px 18px 4px}
+  .menu-jump{gap:7px}
+  .menu-jump>span{display:none}
+  .menu-jump a{padding:9px 11px;font-size:8px}
+  .pn-media{min-height:260px}
+  .pn-copy{padding:26px 18px}
+  .pn-copy h2{font-size:44px}
+  .pn-headline{font-size:18px}
+  .pn-headline span{font-size:1.2em}
+  .pn-delivery{grid-template-columns:1fr}
+  .pn-cta{width:100%;justify-content:space-between}
+  .pn-fineprint{font-size:8px}
+  .pizza-menu-head h2{font-size:47px}
+  .pizza-menu-photo{height:200px}
+  .pizza-grid{grid-template-columns:1fr}
+  .pizza-card-media{height:200px}
+  .buffet-copy h2{font-size:43px}
+  .buffet-media{min-height:240px}
+  .buffet-items{grid-template-columns:1fr}
+  .buffet-items span{border-bottom:1px dotted rgba(245,234,216,.18)}
+  .buffet-items span:last-child{border-bottom:0}
+  .buffet-cta{width:100%;justify-content:space-between}
+  .buffet-media-badge{left:16px;bottom:16px;padding:11px 15px}
+  .buffet-media-badge strong{font-size:23px}
+}

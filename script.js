@@ -1,3 +1,18 @@
+// ============================================================
+// CENTRAL CONFIGURATION
+// Replace whatsappNumber with the restaurant's WhatsApp number in
+// international format (country code first, digits only, no + or spaces).
+// Every WhatsApp link on the site is generated from this value.
+// ============================================================
+const TRATTORIA_CONFIG={
+  whatsappNumber:'256762399824',
+  whatsappDisplay:'0762 399 824'
+};
+function waUrl(message){
+  const base='https://wa.me/'+TRATTORIA_CONFIG.whatsappNumber;
+  return message?base+'?text='+encodeURIComponent(message):base;
+}
+
 const glow=document.querySelector('.cursor-glow');
 window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
 const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),Math.min(i*45,240));observer.unobserve(entry.target)}})},{threshold:.12});
@@ -30,7 +45,7 @@ if(bookingForm){
       `Preferred time: ${data.get('time')}`,
       `Special request: ${data.get('message') || 'None'}`
     ];
-    const url='https://wa.me/256762399824?text='+encodeURIComponent(lines.join('\n'));
+    const url=waUrl(lines.join('\n'));
     window.open(url,'_blank','noopener');
   });
 }
@@ -94,4 +109,79 @@ menuTabs.forEach(tab=>{
       card.classList.toggle('is-hidden',!show);
     });
   });
+});
+
+// ============================================================
+// PIZZA MENU — size selection + prefilled WhatsApp orders
+// ============================================================
+const PIZZA_NIGHT_DAY=4; // Thursday (0 = Sunday)
+function isPizzaNight(){return new Date().getDay()===PIZZA_NIGHT_DAY;}
+
+function pizzaMessage(pizza,size,price){
+  const amount=Number(price).toLocaleString('en-US');
+  let message=`Hello Trattoria Della Nonna, I would like to order a ${size} ${pizza} Pizza at UGX ${amount}.`;
+  if(isPizzaNight()){
+    message+=' I am interested in your Thursday Pizza Night offer (buy 1 large pizza, get 1 small pizza free) — please confirm my eligibility for the free small pizza and delivery.';
+  }else{
+    message+=' Please assist me with my order and delivery.';
+  }
+  return message;
+}
+
+document.querySelectorAll('.pizza-card').forEach(card=>{
+  const pizza=card.dataset.pizza||'Pizza';
+  const sizes=Array.from(card.querySelectorAll('.pizza-size'));
+  const order=card.querySelector('.pizza-order');
+  if(!sizes.length)return;
+
+  const sync=()=>{
+    const active=card.querySelector('.pizza-size.is-selected')||sizes[0];
+    sizes.forEach(btn=>{
+      const on=btn===active;
+      btn.classList.toggle('is-selected',on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(order){
+      const size=active.dataset.size;
+      order.href=waUrl(pizzaMessage(pizza,size,active.dataset.price));
+      order.setAttribute('aria-label',`Order a ${size} ${pizza} Pizza on WhatsApp`);
+    }
+  };
+
+  sizes.forEach(btn=>btn.addEventListener('click',sync));
+  sync();
+});
+
+// Buffet booking button
+const buffetLink=document.querySelector('[data-wa="buffet"]');
+if(buffetLink){
+  buffetLink.href=waUrl('Hello Trattoria Della Nonna, I would like to book your buffet package at UGX 25,000 per pack. Please share more information.');
+}
+
+// Thursday Pizza Night booking button
+const thursdayLink=document.querySelector('[data-wa="thursday"]');
+if(thursdayLink){
+  thursdayLink.href=waUrl('Hello Trattoria Della Nonna, I would like to book for Thursday Pizza Night (buy 1 large pizza, get 1 small pizza free). Please confirm my eligibility for the free small pizza and let me know about delivery. I understand free delivery applies within Gulu City, while delivery outside Gulu City is chargeable.');
+}
+
+// Floating WhatsApp button
+const waFloat=document.querySelector('.wa-float');
+if(waFloat){
+  waFloat.href=waUrl('Hello Trattoria Della Nonna, I would like to make an enquiry.');
+}
+
+// Keep every existing WhatsApp link on the site on the central number.
+document.querySelectorAll('a[href*="wa.me/"]').forEach(link=>{
+  const href=link.getAttribute('href');
+  const match=href.match(/^(https?:\/\/wa\.me\/)(\d+)(.*)$/);
+  if(match){
+    link.setAttribute('href',match[1]+TRATTORIA_CONFIG.whatsappNumber+match[3]);
+  }
+});
+
+// Reflect the configured display number where it is shown to guests.
+document.querySelectorAll('.hero-meta a,.whatsapp-big strong,.form-note strong,.footer a').forEach(el=>{
+  if(el.textContent&&el.textContent.indexOf('0762 399 824')!==-1){
+    el.textContent=el.textContent.replace('0762 399 824',TRATTORIA_CONFIG.whatsappDisplay);
+  }
 });
